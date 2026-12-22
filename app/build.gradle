@@ -10,6 +10,22 @@ android {
         versionCode 1
         versionName '0.1'
     }
+    signingConfigs {
+        release {
+            storeFile file('../detox-release.jks')
+            storePassword 'detoxv1'
+            keyAlias 'detox'
+            keyPassword 'detoxv1'
+        }
+    }
+    buildTypes {
+        release {
+            if (file('../detox-release.jks').exists()) {
+                signingConfig signingConfigs.release
+            }
+            minifyEnabled false
+        }
+    }
 }
 
 dependencies {
